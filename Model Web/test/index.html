@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimeEstate Luxury</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--gold:#D4A95A;
+--dark:#0B1320;
+--light:#ffffff;
+--gray:#f5f7fa;
+--text:#6b7280;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+    background:
+    radial-gradient(circle at top left,
+    rgba(212,169,90,0.12) 0%,
+    transparent 35%),
+
+    radial-gradient(circle at bottom right,
+    rgba(212,169,90,0.08) 0%,
+    transparent 40%),
+
+    linear-gradient(
+    180deg,
+    #faf6e9 0%,
+    #faf6e9 50%,
+    #f8fafc 100%
+    );
+
+    color:#111;
+    overflow-x:hidden;
+}
+
+section{
+padding:100px 8%;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+width:90%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 35px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.3);
+border-radius:60px;
+z-index:1000;
+}
+
+.logo{
+font-size:30px;
+font-weight:700;
+font-family:'Playfair Display',serif;
+color:rgb(0, 0, 0);
+}
+
+.logo span{
+color:var(--gold);
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav ul a{
+color:white;
+text-decoration:none;
+font-weight:500;
+}
+
+.btn{
+padding:14px 28px;
+border:none;
+border-radius:50px;
+background:var(--gold);
+color:white;
+cursor:pointer;
+font-weight:600;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:0 8%;
+background:
+linear-gradient(rgba(11,19,32,.45),rgba(11,19,32,.55)),
+url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1800&q=80');
+background-size:cover;
+background-position:center;
+}
+
+.hero-content{
+max-width:900px;
+color:white;
+}
+
+.hero-content h1{
+font-family:'Playfair Display',serif;
+font-size:78px;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.hero-content span{
+color:var(--gold);
+}
+
+.hero-content p{
+font-size:20px;
+line-height:1.8;
+margin-bottom:35px;
+opacity:.9;
+}
+
+.search-box{
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+background:white;
+padding:20px;
+border-radius:20px;
+margin-top:30px;
+}
+
+.search-box input,
+.search-box select{
+padding:15px;
+border:1px solid #ddd;
+border-radius:12px;
+min-width:200px;
+}
+
+/* SECTION TITLE */
+
+.title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.title h2{
+font-size:50px;
+font-family:'Playfair Display',serif;
+margin-bottom:15px;
+}
+
+.title p{
+color:var(--text);
+}
+
+/* STATS */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.stat{
+background:white;
+padding:40px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 20px 50px rgba(0,0,0,.06);
+}
+
+.stat h3{
+font-size:42px;
+color:var(--gold);
+}
+
+/* PROPERTY CARDS */
+
+.properties{
+background:var(--gray);
+}
+
+.property-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 20px 50px rgba(0,0,0,.06);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.card-content{
+padding:25px;
+}
+
+.price{
+color:var(--gold);
+font-size:28px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+/* ABOUT */
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:25px;
+}
+
+.about h2{
+font-size:50px;
+font-family:'Playfair Display',serif;
+margin-bottom:20px;
+}
+
+.about p{
+line-height:1.9;
+color:var(--text);
+}
+
+/* AGENTS */
+
+.agent-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.agent{
+background:white;
+border-radius:25px;
+padding:25px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.06);
+}
+
+.agent img{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:15px;
+}
+
+/* TESTIMONIALS */
+
+.testimonials{
+background:var(--gray);
+}
+
+.review-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+}
+
+.review{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.05);
+}
+
+.stars{
+color:#ffb400;
+font-size:20px;
+margin-bottom:10px;
+}
+
+/* MORTGAGE */
+
+.calculator{
+background:var(--dark);
+color:white;
+border-radius:30px;
+padding:50px;
+text-align:center;
+}
+
+.calculator input{
+width:100%;
+padding:15px;
+margin:10px 0;
+border:none;
+border-radius:12px;
+}
+
+.result{
+font-size:30px;
+margin-top:20px;
+color:var(--gold);
+}
+
+/* FAQ */
+
+.faq-item{
+background:white;
+padding:20px;
+margin-bottom:15px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.faq-item h4{
+margin-bottom:10px;
+}
+
+/* CTA */
+
+.cta{
+background:linear-gradient(135deg,var(--gold),#e5c07b);
+color:white;
+text-align:center;
+border-radius:30px;
+}
+
+.cta h2{
+font-size:50px;
+margin-bottom:20px;
+font-family:'Playfair Display',serif;
+}
+
+/* FOOTER */
+
+footer{
+background:var(--dark);
+color:white;
+padding:60px 8%;
+text-align:center;
+}
+
+@media(max-width:900px){
+
+.hero-content h1{
+font-size:48px;
+}
+
+.about{
+grid-template-columns:1fr;
+}
+
+nav ul{
+display:none;
+}
+
+}
+.video-showcase{
+    padding:120px 8%;
+    background:
+    linear-gradient(
+    180deg,
+    #ffffff,
+    #f8fafc
+    );
+}
+
+.video-container{
+    max-width:1200px;
+    margin:auto;
+    border-radius:30px;
+    overflow:hidden;
+
+    box-shadow:
+    0 30px 80px rgba(0,0,0,.12);
+
+    position:relative;
+}
+
+.video-container video{
+    width:100%;
+    display:block;
+    object-fit:cover;
+}
+
+.video-container::before{
+    content:'';
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+    to top,
+    rgba(0,0,0,.2),
+    transparent
+    );
+
+    pointer-events:none;
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">Prime<span>Estate</span></div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#properties">Properties</a></li>
+<li><a href="#agents">Agents</a></li>
+<li><a href="#insights">Insights</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<button class="btn">Book Viewing</button>
+</nav>
+
+<section class="hero">
+<div class="hero-content">
+
+<h1>Discover <span>Luxury Living</span> Beyond Expectations</h1>
+
+<p>
+Exclusive residences, investment opportunities,
+and world-class real estate experiences.
+</p>
+
+<div class="search-box">
+<input placeholder="Location">
+<select>
+<option>Property Type</option>
+<option>Villa</option>
+<option>Apartment</option>
+<option>Penthouse</option>
+</select>
+<input placeholder="Budget">
+<button class="btn">Search</button>
+</div>
+
+</div>
+</section>
+
+<section>
+
+<div class="stats">
+
+<div class="stat">
+<h3>1200+</h3>
+<p>Happy Clients</p>
+</div>
+
+<div class="stat">
+<h3>$2.5B</h3>
+<p>Property Sold</p>
+</div>
+
+<div class="stat">
+<h3>15+</h3>
+<p>Years Experience</p>
+</div>
+
+<div class="stat">
+<h3>98%</h3>
+<p>Satisfaction Rate</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="properties">
+
+<div class="title">
+<h2>Featured Properties</h2>
+<p>Handpicked luxury listings.</p>
+</div>
+
+<div class="property-grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c">
+<div class="card-content">
+<div class="price">$4.8M</div>
+<h3>Oceanfront Villa</h3>
+<p>5 Beds • 6 Baths • 7500 sqft</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750">
+<div class="card-content">
+<div class="price">$2.1M</div>
+<h3>Modern Penthouse</h3>
+<p>4 Beds • 4 Baths • 4500 sqft</p>
+</div>
+</div>
+
+<div class="card">
+<img src="./pict/630232913M-1767230275322.webp">
+<div class="card-content">
+<div class="price">$3.6M</div>
+<h3>Luxury Residence</h3>
+<p>6 Beds • 5 Baths • 6800 sqft</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="about">
+
+<img src="https://images.unsplash.com/photo-1484154218962-a197022b5858">
+
+<div>
+
+<h2>Building Wealth Through Real Estate</h2>
+
+<p>
+For over a decade, PrimeEstate has connected buyers,
+sellers and investors with premium opportunities across
+the most desirable locations.
+</p>
+
+</div>
+
+</div>
+
+</section>
+<section id="showcase" class="video-showcase">
+
+    <div class="title fade-up">
+        <h2>Experience Luxury Living</h2>
+        <p>Explore our premium real estate portfolio.</p>
+    </div>
+
+    <div class="video-container zoom-in">
+
+        <video id="propertyVideo" controls playsinline>
+            <source src="./pict/vidssave.com DESIGNER RESIDENCE _ CINEMATIC REAL ESTATE VIDEO IN 4K _ SONY FX6 1080p.mp4" type="video/mp4">
+        </video>
+
+    </div>
+
+</section>
+<section>
+
+<div class="title">
+<h2>Meet Our Experts</h2>
+</div>
+
+<div class="agent-grid">
+
+<div class="agent">
+<img src="https://randomuser.me/api/portraits/men/32.jpg">
+<h3>James Wilson</h3>
+<p>Senior Property Advisor</p>
+</div>
+
+<div class="agent">
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+<h3>Emma Davis</h3>
+<p>Luxury Specialist</p>
+</div>
+
+<div class="agent">
+<img src="https://randomuser.me/api/portraits/men/65.jpg">
+<h3>Michael Reed</h3>
+<p>Investment Consultant</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="testimonials">
+
+<div class="title">
+<h2>Client Experiences</h2>
+</div>
+
+<div class="review-grid">
+
+<div class="review">
+<div class="stars">★★★★★</div>
+<p>
+Professional service and exceptional guidance.
+</p>
+</div>
+
+<div class="review">
+<div class="stars">★★★★★</div>
+<p>
+Found our dream home within weeks.
+</p>
+</div>
+
+<div class="review">
+<div class="stars">★★★★★</div>
+<p>
+Outstanding market knowledge and support.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="title">
+<h2>Mortgage Calculator</h2>
+</div>
+
+<div class="calculator">
+
+<input type="number" id="loan" placeholder="Loan Amount">
+
+<input type="number" id="rate" placeholder="Interest Rate %">
+
+<input type="number" id="years" placeholder="Years">
+
+<button class="btn" onclick="calculateMortgage()">
+Calculate
+</button>
+
+<div class="result" id="result">Monthly Payment</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="title">
+<h2>Frequently Asked Questions</h2>
+</div>
+
+<div class="faq-item">
+<h4>How do I schedule a viewing?</h4>
+<p>Contact our team or submit a request online.</p>
+</div>
+
+<div class="faq-item">
+<h4>Do you assist investors?</h4>
+<p>Yes, we provide tailored investment consultations.</p>
+</div>
+
+<div class="faq-item">
+<h4>Can I get financing assistance?</h4>
+<p>We work with trusted lending partners.</p>
+</div>
+
+</section>
+
+<section class="cta">
+
+<h2>Ready To Find Your Dream Property?</h2>
+
+<p style="margin-bottom:25px;">
+Schedule a private consultation today.
+</p>
+
+<button class="btn" style="background:white;color:#111;">
+Get Started
+</button>
+
+</section>
+
+<footer>
+
+<h3>PrimeEstate Luxury Real Estate</h3>
+
+<p style="margin-top:15px;">
+© 2026 All Rights Reserved.
+</p>
+
+</footer>
+
+<script>
+
+function calculateMortgage(){
+
+let loan = parseFloat(document.getElementById('loan').value);
+let rate = parseFloat(document.getElementById('rate').value)/100/12;
+let years = parseFloat(document.getElementById('years').value)*12;
+
+if(!loan || !rate || !years) return;
+
+let payment =
+(loan*rate*Math.pow(1+rate,years))/
+(Math.pow(1+rate,years)-1);
+
+document.getElementById('result').innerHTML =
+'$'+payment.toFixed(2)+'/month';
+
+}
+
+</script>
+
+</body>
+</html>
